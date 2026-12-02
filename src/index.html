@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1a1a2e">
+<title>Meu App</title>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<!-- TELA DE LOGIN -->
+<div id="telaLogin" class="tela ativa">
+  <div class="login-box">
+    <div class="logo-login">📱</div>
+    <h1>Meu App</h1>
+    <p class="sub">Entre para continuar</p>
+    <input type="email" id="loginEmail" placeholder="Seu e-mail" autocomplete="email">
+    <input type="password" id="loginSenha" placeholder="Sua senha" autocomplete="current-password">
+    <button id="btnEntrar" class="btn primario">Entrar</button>
+    <button id="btnCadastrar" class="btn secundario">Criar conta</button>
+    <p id="loginErro" class="erro"></p>
+  </div>
+</div>
+
+<!-- TELA PRINCIPAL -->
+<div id="telaApp" class="tela">
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <button id="btnMenu" class="btn-icon">☰</button>
+    <h2 id="tituloTela">Início</h2>
+    <button id="btnPerfil" class="btn-icon">👤</button>
+  </header>
+
+  <!-- MENU LATERAL -->
+  <nav id="menuLateral" class="menu-lateral">
+    <div class="menu-header">
+      <span id="menuNome">Usuário</span>
+      <span id="menuEmail" class="sub"></span>
+    </div>
+    <ul>
+      <li data-pagina="inicio" class="ativo"><span>🏠</span> Início</li>
+      <li data-pagina="dados"><span>📋</span> Meus Dados</li>
+      <li data-pagina="config"><span>⚙️</span> Configurações</li>
+      <li id="btnSair"><span>🚪</span> Sair</li>
+    </ul>
+  </nav>
+  <div id="menuOverlay" class="menu-overlay"></div>
+
+  <!-- CONTEÚDO -->
+  <main id="conteudo" class="conteudo"></main>
+
+  <!-- BARRA INFERIOR (mobile) -->
+  <nav class="bottombar">
+    <button data-pagina="inicio" class="tab ativo"><span>🏠</span>Início</button>
+    <button data-pagina="dados" class="tab"><span>📋</span>Dados</button>
+    <button data-pagina="config" class="tab"><span>⚙️</span>Config</button>
+  </nav>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="js/supabase-client.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
