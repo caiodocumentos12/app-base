@@ -1,0 +1,121 @@
+╔═══════════════════════════════════════════════════╗
+║          MEU APP — GUIA DE INSTALAÇÃO             ║
+║   Funciona em Celular, Computador e Web           ║
+╚═══════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. RODAR NA WEB (mais fácil)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Basta subir a pasta "src" para qualquer hospedagem:
+  - GitHub Pages (grátis)
+  - Netlify (grátis)
+  - Vercel (grátis)
+
+Já funciona como PWA — pode instalar no celular
+pelo navegador (Adicionar à tela inicial).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  2. RODAR NO COMPUTADOR (Electron)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-requisito: Node.js instalado
+(baixe em https://nodejs.org)
+
+Passos:
+  1. Abra o terminal na pasta do projeto
+  2. npm install
+  3. npm start
+
+Para gerar o .exe (Windows):
+  npx electron-builder --win
+
+O instalador fica na pasta "dist/"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  3. RODAR NO CELULAR (Capacitor → Play Store)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-requisitos:
+  - Node.js instalado
+  - Android Studio instalado
+    (https://developer.android.com/studio)
+
+Passos:
+  1. Na pasta do projeto, rode:
+     npm install @capacitor/core @capacitor/cli
+     npx cap init "Meu App" com.meuapp --web-dir=src
+     npm install @capacitor/android
+     npx cap add android
+
+  2. Sempre que alterar o código:
+     npx cap copy android
+     npx cap open android
+
+  3. No Android Studio, clique Run ▶ para testar
+
+  4. Para gerar o APK:
+     Android Studio → Build → Build Bundle/APK → APK
+
+  5. Para publicar na Play Store:
+     - Crie conta em https://play.google.com/console
+     - Taxa única de R$ 130 (aproximadamente US$ 25)
+     - Suba o APK assinado
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  4. CONFIGURAR O SUPABASE (banco de dados)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Crie conta grátis em https://supabase.com
+  2. Crie um novo projeto (escolha uma senha forte)
+  3. Vá em Settings → API
+  4. Copie:
+     - Project URL
+     - anon public key
+  5. Cole em src/js/supabase-client.js
+
+  6. Vá em SQL Editor e rode este comando para
+     criar a tabela de exemplo:
+
+     CREATE TABLE registros (
+       id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+       user_id UUID REFERENCES auth.users(id),
+       titulo TEXT NOT NULL,
+       descricao TEXT DEFAULT '',
+       created_at TIMESTAMPTZ DEFAULT now()
+     );
+
+     ALTER TABLE registros ENABLE ROW LEVEL SECURITY;
+
+     CREATE POLICY "Usuário vê só seus dados"
+       ON registros FOR ALL
+       USING (auth.uid() = user_id);
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ESTRUTURA DOS ARQUIVOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  app-base/
+  ├── src/                    ← Código do app
+  │   ├── index.html          ← Tela principal
+  │   ├── css/estilo.css      ← Visual (cores, layout)
+  │   ├── js/
+  │   │   ├── supabase-client.js  ← Conexão Supabase
+  │   │   ├── banco.js            ← CRUD (salvar/ler dados)
+  │   │   └── app.js              ← Lógica do app
+  │   ├── sw.js               ← Service Worker (offline)
+  │   └── manifest.json       ← Configuração PWA
+  ├── electron/
+  │   └── main.js             ← Configuração desktop
+  ├── package.json            ← Dependências
+  └── COMO-USAR.txt           ← Este arquivo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SEM INTERNET? SEM PROBLEMA!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+O app funciona offline automaticamente!
+- Sem Supabase → usa localStorage (dados locais)
+- Com Supabase → sincroniza com a nuvem
+
+Você pode começar SEM Supabase e adicionar depois.

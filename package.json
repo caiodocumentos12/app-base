@@ -1,0 +1,38 @@
+{
+  "name": "meu-app",
+  "version": "1.0.0",
+  "description": "App completo — celular, desktop e web",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.meuapp",
+    "productName": "Meu App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/icon-512.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "src/icon-512.png"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
